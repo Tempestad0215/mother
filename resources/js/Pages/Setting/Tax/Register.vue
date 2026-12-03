@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import TaxController from '@/actions/App/Http/Controllers/TaxController';
+import { useTax } from '@/Composable/useTax';
 import { TaxBaseI } from '@/Interfaces/TaxInterface';
 import { TaxColumn } from '@/Pages/Setting/Tax/TaxColumn';
 import tax from '@/routes/tax';
@@ -18,105 +19,25 @@ import {
 } from '@components/ui/number-field';
 import { Separator } from '@components/ui/separator';
 import { Form } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 const props = defineProps<{
     taxes: TaxBaseI[];
 }>();
 
-const taxForEdit = ref<TaxBaseI | null>(null);
 const isEditing = ref(false);
 
-//
-// const createTax = ref(false);
-// const isUpdate = ref(false);
-//
-// const form = useForm({
-//   uuid: '',
-//   name: '',
-//   description: '',
-//   rate: 0,
-// });
-//
-// const formReset = () => {
-//   form.reset('name', 'description', 'uuid', 'rate');
-// };
-//
-// const submit = () => {
-//   if (isUpdate.value) {
-//     form.put(route('tax.update', { tax: form.uuid }), {
-//       onSuccess: () => {
-//         toast.add({
-//           severity: 'success',
-//           summary: 'Actualizado',
-//           life: 3000,
-//         });
-//         formReset();
-//       },
-//       onError: (err) => {
-//         toast.add({
-//           severity: 'error',
-//           summary: 'Error',
-//           detail: `Error en esta peticion. Detalle : ${Object.values(err)[0]}`,
-//           life: 5000,
-//         });
-//       },
-//     });
-//   } else {
-//     form.post(route('tax.store'), {
-//       onSuccess: () => {
-//         toast.add({
-//           severity: 'success',
-//           summary: 'Registrado',
-//           life: 3000,
-//         });
-//         formReset();
-//       },
-//       onError: (err) => {
-//         toast.add({
-//           severity: 'error',
-//           summary: 'Error',
-//           detail: `Error en esta peticion. Detalle : ${Object.values(err)[0]}`,
-//           life: 5000,
-//         });
-//       },
-//     });
-//   }
-// };
-//
-const editData = (data: TaxBaseI) => {
-    if (!data.uuid) return;
+const { taxForEdit, editData, resetEditData } = useTax();
 
-    taxForEdit.value = { ...data };
-};
+const formAction = computed(() => {
+    const uuid = taxForEdit.value?.uuid;
 
-//
-// const deleteData = (data: TaxBaseI, event: Event) => {
-//   confirm.require({
-//     target: event.currentTarget as HTMLElement,
-//     message: 'Desea eliminar este registro, los cambios son irreversible',
-//     rejectProps: {
-//       label: 'Cancelar',
-//       severity: 'secondary',
-//       outlined: true,
-//     },
-//     acceptProps: {
-//       label: 'Eliminar',
-//     },
-//     accept: () => {
-//       router.delete(route('unit.destroy', { unit: data.uuid }), {
-//         onSuccess: () => {
-//           toast.add({
-//             severity: 'success',
-//             summary: 'Eliminado ',
-//             detail: 'El Registro Fue Eliminado Correctamente.',
-//             life: 3000,
-//           });
-//         },
-//       });
-//     },
-//   });
-// };
+    if (!uuid) {
+        return TaxController.store();
+    }
+
+    return TaxController.update(uuid);
+});
 </script>
 
 <template>
@@ -127,23 +48,26 @@ const editData = (data: TaxBaseI) => {
         </CardHeader>
         <CardContent>
             <Form
+                :key="taxForEdit?.uuid ?? 'create'"
                 resetOnSuccess
-                :action="TaxController.store()"
+                @success="resetEditData()"
+                :action="formAction"
                 #default="{ errors }"
                 class="space-y-3"
             >
                 <div class="space-y-2">
                     <Label for="name">Nombre</Label>
-                    <Input name="name" />
+                    <Input :defaultValue="taxForEdit?.name" name="name" />
                     <InputError :message="errors.name" />
                 </div>
                 <div class="space-y-2">
                     <Label for="description">Descripcion</Label>
-                    <Input name="description" />
+                    <Input :defaultValue="taxForEdit?.description" name="description" />
                     <InputError :message="errors.description" />
                 </div>
                 <div>
                     <NumberField
+                        :default-value="taxForEdit?.rate ? Number(taxForEdit.rate) : undefined"
                         id="percent"
                         :step="0.01"
                         :formatOptions="{
@@ -159,14 +83,17 @@ const editData = (data: TaxBaseI) => {
                     </NumberField>
                     <InputError :message="errors.rate" />
                 </div>
-                <div class="text-right mt-5">
+                <div class="mt-5 gap-3 flex justify-end">
+                    <Button type="button" @click="resetEditData()" variant="outline"
+                        >Limpiar</Button
+                    >
                     <Button>Registrar</Button>
                 </div>
             </Form>
         </CardContent>
     </Card>
     <Separator />
-    <DataTableField :columns="TaxColumn" :data="props.taxes" />
+    <DataTableField :columns="TaxColumn(editData)" :data="props.taxes" />
 
     <!-- <AppLayout>
         <Card>

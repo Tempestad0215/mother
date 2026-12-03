@@ -42,13 +42,13 @@ class TaxController extends Controller
 
         $tax->update($validated);
 
-        return back();
+        return flashToast(ToastMessageEnum::UPDATED);
     }
 
     public function destroy(Tax $tax)
     {
         $tax->delete();
 
-        return back();
+        return flashToast(ToastMessageEnum::DELETED);
     }
 }
