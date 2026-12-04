@@ -1,51 +1,59 @@
-<script setup lang="ts">
-import SecondaryButton from '@/Components/SecondaryButton.vue';
+<script setup lang="ts" generic="T">
+import { useConfirmation } from '@/Composable/useConfirmation';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from '@components/ui/alert-dialog';
 
-// const emit = defineEmits<{
-//     (e: 'close')
-// }>();
-/**
- * Definir las propiedades
- */
-const props = defineProps<{
-  show?: boolean;
-  maxWidth?: '2xl';
-  closeable?: boolean;
-  confirmText?: string;
-  title?: string;
-  text?: string;
+const propsW = withDefaults(
+    defineProps<{
+        data?: T | null;
+    }>(),
+    {
+        data: undefined,
+    }
+);
+
+const { openDialog, modalTitle, modalText, confirmButtonText, closeModal, selectedData } =
+    useConfirmation();
+
+const emit = defineEmits<{
+    (e: 'confirm', data: T | null): void;
 }>();
 
-/**
- * Datos de la ventana
- */
+const handleOpenChange = (open: boolean) => {
+    if (!open) {
+        closeModal();
+    }
+};
 
-// const close = ():void => {
-//     emit('close');
-// };
+const handleConfirm = () => {
+    const payload = (propsW.data ?? selectedData.value ?? null) as T | null;
+
+    emit('confirm', payload);
+    closeModal();
+};
 </script>
 
 <template>
-  <div
-    v-if="props.show"
-    class="absolute top-20 w-[calc(100%-7rem)] h-[calc(100%-6rem)] bg-black bg-opacity-60 z-30 flex items-center justify-center rounded-md"
-  >
-    <div class="bg-gray-200 h-fit rounded-md p-10 max-w-2xl">
-      <h3 class="text-center text-3xl font-bold border-b-2 border-gray-400">
-        <i class="fa-solid fa-triangle-exclamation"></i>
-        {{ title }}
-      </h3>
-
-      <p class="my-5">
-        {{ text }}
-      </p>
-
-      <div class="space-x-5 text-center">
-        <SecondaryButton class="bg-red-500 text-white">
-          {{ confirmText }}
-        </SecondaryButton>
-        <SecondaryButton> Cancelar </SecondaryButton>
-      </div>
-    </div>
-  </div>
+    <AlertDialog :open="openDialog" @update:open="handleOpenChange">
+        <AlertDialogContent>
+            <AlertDialogHeader>
+                <AlertDialogTitle>{{ modalTitle }}</AlertDialogTitle>
+                <AlertDialogDescription>{{ modalText }}</AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+                <AlertDialogCancel @click="closeModal">Cancelar</AlertDialogCancel>
+                <AlertDialogAction @click="handleConfirm">
+                    {{ confirmButtonText }}
+                </AlertDialogAction>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+    </AlertDialog>
 </template>

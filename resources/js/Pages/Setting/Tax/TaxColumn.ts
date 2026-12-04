@@ -8,7 +8,7 @@ import { h } from 'vue';
 
 const columnHelper = createColumnHelper<DataTableFeatures, TaxBaseI>();
 
-export const TaxColumn = (onEdit: (data: TaxBaseI) => void, onDelete?: (data: TaxBaseI) => void) =>
+export const TaxColumn = (onEdit: (data: TaxBaseI) => void, onDelete: (data: TaxBaseI) => void) =>
     columnHelper.columns([
         columnHelper.accessor('name', {
             header: 'Nombre',
