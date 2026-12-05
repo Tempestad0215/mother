@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ToastMessageEnum;
 use App\Http\Requests\WarehouseRequest;
 use App\Http\Resources\WarehouseProductResource;
 use App\Models\Product;
 use App\Models\Warehouse;
+use Illuminate\Contracts\Validation\Rule;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,6 +15,7 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Inertia\Inertia;
 use Inertia\Response;
+use function App\Helpers\flashToast;
 
 class WarehouseController extends Controller implements HasMiddleware
 {
@@ -53,7 +56,7 @@ class WarehouseController extends Controller implements HasMiddleware
     {
         //Validar los datos
         $validated = $request->validate([
-            'prefix' => ['required','string','min:3','max:5'],
+            'prefix' => ['required','string','min:3','max:5', 'unique:warehouses,prefix'],
             'name' => ['required', 'string', 'max:75','unique:warehouses,name'],
             'description' => ['nullable', 'string', 'max:200'],
             'location' => ['nullable', 'string', 'max:200']
@@ -63,7 +66,7 @@ class WarehouseController extends Controller implements HasMiddleware
         Warehouse::create($validated);
 
         // Devolver
-        return back();
+        return flashToast(ToastMessageEnum::CREATED);
 
     }
 
@@ -92,7 +95,7 @@ class WarehouseController extends Controller implements HasMiddleware
         $wh->update($request->toArray());
 
         //Devolver la vista
-        return back();
+        return flashToast(ToastMessageEnum::UPDATED);
     }
 
 
@@ -116,6 +119,6 @@ class WarehouseController extends Controller implements HasMiddleware
         $wh->delete();
 
         // DEvolver hacia atras
-        return back();
+        return flashToast(ToastMessageEnum::DELETED);
     }
 }

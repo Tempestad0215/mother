@@ -1,83 +1,38 @@
 <script setup lang="ts">
+import { useConfirmation } from '@/Composable/useConfirmation';
+import { useWarehouseActions } from '@/Composable/Warehouses/useWarehouseActions';
 import { WarehouseBaseI } from '@/Interfaces/WarehouseInterface';
-import { useRoute } from 'ziggy-js';
+import { WarehouseColumn } from '@/Pages/Setting/WH/WarehouseColumn';
+import ConfirmationModal from '@components/ConfirmationModal.vue';
+import DataTableField from '@components/DataTableField.vue';
+import { computed } from 'vue';
 
-const route = useRoute();
-/*
-Propiedades
- */
 const propsW = defineProps<{
-  warehouse: WarehouseBaseI[];
+    warehouses: WarehouseBaseI[];
 }>();
 
-const emit = defineEmits<{
-  (e: 'editWareHouse', item: WarehouseBaseI): void;
-}>();
+const { editWarehouse, deleteWarehouse } = useWarehouseActions();
+const { openModal, selectedData } = useConfirmation<WarehouseBaseI>();
 
-/**
- *
- * @param item
- */
-const edit = (item: WarehouseBaseI) => {
-  // form.id = item.id;
-  // form.name = item.name;
-  // form.description = item.description;
-  // form.location = item.location;
-  // form.update = true;
-  emit('editWareHouse', item);
+const handlerDelete = (item: WarehouseBaseI) => {
+    openModal({
+        data: item,
+        text: `Seguro que desea eliminar el almacen "${item.name}"`,
+        confirmText: 'Confirmar',
+        title: 'Desea eliminar?',
+    });
 };
 
-/**
- *
- * @param _
- */
-const destroy = (_: WarehouseBaseI) => {
-  // Swal.fire({
-  //     title: "Desea Eliminar?",
-  //     text: "Los Cambios Realizados Son Irreversible!",
-  //     icon: "warning",
-  //     showCancelButton: true,
-  //     confirmButtonColor: "#3085d6",
-  //     cancelButtonColor: "#d33",
-  //     confirmButtonText: "Si, Eliminar!",
-  //     cancelButtonText: "Cancelar",
-  // }).then((result) => {
-  //     if (result.isConfirmed) {
-  //         router.delete(route('wh.destroy',{wh: item.id}),{
-  //             onSuccess: () => {
-  //             }
-  //         });
-  //     }
-  // });
+const deleteData = (item: WarehouseBaseI | null) => {
+    deleteWarehouse(item);
 };
+
+const columns = computed(() => WarehouseColumn(editWarehouse, handlerDelete));
 </script>
 
 <template>
-  <!-- Cuentas registrada -->
-  <div class="mt-3 p-5 fondo rounded-md">
-    <h3 class="title text-center">Listado de Almacenes</h3>
-    <table class="styleTable table-auto w-full mt-3">
-      <thead>
-        <tr>
-          <th>Nombre</th>
-          <th>Description</th>
-          <th>Location</th>
-          <th>Act</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="(item, index) in propsW.warehouse" :key="index">
-          <td>{{ item.name }}</td>
-          <td>{{ item.description }}</td>
-          <td>{{ item.location }}</td>
-          <td class="space-x-3">
-            <i @click="edit(item)" class="icon-efect fa-solid fa-file-pen"></i>
-            <i @click="destroy(item)" class="icon-efect fa-solid fa-trash-can"></i>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</template>
+    <!-- Cuentas registrada -->
+    <DataTableField :data="warehouses" :columns="columns" />
 
-<style scoped></style>
+    <ConfirmationModal @confirm="deleteData" :data="selectedData" />
+</template>

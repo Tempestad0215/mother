@@ -1,96 +1,64 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
-import { useForm } from '@inertiajs/vue3';
-import { useRoute } from 'ziggy-js';
-import { Forward, Loader2 } from 'lucide-vue-next';
+import WarehouseController from '@/actions/App/Http/Controllers/WarehouseController';
+import { useWarehouseActions } from '@/Composable/Warehouses/useWarehouseActions';
+import InputError from '@components/InputError.vue';
+import { Button } from '@components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@components/ui/card';
+import { Input } from '@components/ui/input';
+import { Label } from '@components/ui/label';
+import { Form } from '@inertiajs/vue3';
+import { computed } from 'vue';
 
-import { Button } from '@/Components/ui/button';
-import { Card, CardContent } from '@/Components/ui/card';
-import { Input } from '@/Components/ui/input';
-import { Label } from '@/Components/ui/label';
+const { warehouseForEdit, resetWarehouse } = useWarehouseActions();
 
-import type { WarehouseBaseI } from '@/Interfaces/WarehouseInterface';
-
-const route = useRoute();
-
-const propsW = defineProps<{
-  editWareHouses: WarehouseBaseI | null;
-  update: boolean;
-}>();
-
-const emit = defineEmits<{
-  (e: 'saved'): void;
-}>();
-
-const form = useForm({
-  uuid: '',
-  prefix: '',
-  name: '',
-  description: '',
-  location: '',
+const formActions = computed(() => {
+    if (warehouseForEdit.value && warehouseForEdit.value.uuid)
+        return WarehouseController.update(warehouseForEdit.value.uuid);
+    return WarehouseController.store();
 });
-
-onMounted(() => {
-  if (propsW.editWareHouses) {
-    form.uuid = propsW.editWareHouses.uuid;
-    form.prefix = propsW.editWareHouses.prefix;
-    form.name = propsW.editWareHouses.name;
-    form.description = propsW.editWareHouses.description;
-    form.location = propsW.editWareHouses.location;
-  }
-});
-
-const submit = (): void => {
-  if (propsW.update) {
-    form.put(route('warehouse.update', { wh: form.uuid }), {
-      onSuccess: () => {
-        form.reset();
-        emit('saved');
-      },
-    });
-  } else {
-    form.post(route('warehouse.store'), {
-      onSuccess: () => {
-        form.reset();
-        emit('saved');
-      },
-    });
-  }
-};
 </script>
 
+<script setup lang="ts"></script>
+
 <template>
-  <Card>
-    <CardContent class="pt-6">
-      <form class="w-80 space-y-4" @submit.prevent="submit">
-        <div class="space-y-1.5">
-          <Label for="prefix">Prefix</Label>
-          <Input id="prefix" v-model="form.prefix" placeholder="Ej. ALM-01" />
-        </div>
+    <Card>
+        <CardHeader>
+            <CardTitle>Registro de almacen</CardTitle>
+            <CardDescription>Formulario de registro de almacen</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <Form
+                :key="warehouseForEdit?.uuid"
+                resetOnSuccess
+                #default="{ errors }"
+                :action="formActions"
+                class="space-y-3"
+            >
+                <div class="space-y-1">
+                    <Label for="prefix">Prefijo</Label>
+                    <Input :defaultValue="warehouseForEdit?.prefix" name="prefix" />
+                    <InputError :message="errors.prefix" />
+                </div>
+                <div class="space-y-1">
+                    <Label for="name">Nombre</Label>
+                    <Input :defaultValue="warehouseForEdit?.name" name="name" />
+                    <InputError :message="errors.name" />
+                </div>
+                <div class="space-y-1">
+                    <Label for="description">Descripcion</Label>
+                    <Input :defaultValue="warehouseForEdit?.description" name="description" />
+                    <InputError :message="errors.description" />
+                </div>
+                <div class="space-y-1">
+                    <Label>Ubicacion</Label>
+                    <Input :defaultValue="warehouseForEdit?.location" name="location" />
+                </div>
+                <div class="flex gap-3 justify-end mt-5">
+                    <Button @click="resetWarehouse" variant="outline" type="reset">Limpiar</Button>
 
-        <div class="space-y-1.5">
-          <Label for="name">Nombre</Label>
-          <Input id="name" v-model="form.name" placeholder="Nombre del almacén" />
-        </div>
-
-        <div class="space-y-1.5">
-          <Label for="description">Descripción</Label>
-          <Input id="description" v-model="form.description" placeholder="Descripción" />
-        </div>
-
-        <div class="space-y-1.5">
-          <Label for="location">Ubicación</Label>
-          <Input id="location" v-model="form.location" placeholder="Ubicación" />
-        </div>
-
-        <div class="pt-2 flex justify-end">
-          <Button type="submit" :disabled="form.processing">
-            <Loader2 v-if="form.processing" class="w-4 h-4 mr-2 animate-spin" />
-            <Forward v-else class="w-4 h-4 mr-2" />
-            {{ propsW.update ? 'Actualizar' : 'Registrar' }}
-          </Button>
-        </div>
-      </form>
-    </CardContent>
-  </Card>
+                    <Button>{{ warehouseForEdit ? 'Actualizar' : 'Registrar' }}</Button>
+                </div>
+            </Form>
+        </CardContent>
+    </Card>
 </template>

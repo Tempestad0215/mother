@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\WarehouseController::warehouseProduct
-* @see app/Http/Controllers/WarehouseController.php:100
+* @see app/Http/Controllers/WarehouseController.php:103
 * @route '/warehouse/product/{product}'
 */
 export const warehouseProduct = (args: { product: string | { uuid: string } } | [product: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ warehouseProduct.definition = {
 
 /**
 * @see \App\Http\Controllers\WarehouseController::warehouseProduct
-* @see app/Http/Controllers/WarehouseController.php:100
+* @see app/Http/Controllers/WarehouseController.php:103
 * @route '/warehouse/product/{product}'
 */
 warehouseProduct.url = (args: { product: string | { uuid: string } } | [product: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ warehouseProduct.url = (args: { product: string | { uuid: string } } | [product:
 
 /**
 * @see \App\Http\Controllers\WarehouseController::warehouseProduct
-* @see app/Http/Controllers/WarehouseController.php:100
+* @see app/Http/Controllers/WarehouseController.php:103
 * @route '/warehouse/product/{product}'
 */
 warehouseProduct.get = (args: { product: string | { uuid: string } } | [product: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -59,7 +59,7 @@ warehouseProduct.get = (args: { product: string | { uuid: string } } | [product:
 
 /**
 * @see \App\Http\Controllers\WarehouseController::warehouseProduct
-* @see app/Http/Controllers/WarehouseController.php:100
+* @see app/Http/Controllers/WarehouseController.php:103
 * @route '/warehouse/product/{product}'
 */
 warehouseProduct.head = (args: { product: string | { uuid: string } } | [product: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -69,7 +69,7 @@ warehouseProduct.head = (args: { product: string | { uuid: string } } | [product
 
 /**
 * @see \App\Http\Controllers\WarehouseController::warehouseProduct
-* @see app/Http/Controllers/WarehouseController.php:100
+* @see app/Http/Controllers/WarehouseController.php:103
 * @route '/warehouse/product/{product}'
 */
 const warehouseProductForm = (args: { product: string | { uuid: string } } | [product: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ const warehouseProductForm = (args: { product: string | { uuid: string } } | [pr
 
 /**
 * @see \App\Http\Controllers\WarehouseController::warehouseProduct
-* @see app/Http/Controllers/WarehouseController.php:100
+* @see app/Http/Controllers/WarehouseController.php:103
 * @route '/warehouse/product/{product}'
 */
 warehouseProductForm.get = (args: { product: string | { uuid: string } } | [product: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -89,7 +89,7 @@ warehouseProductForm.get = (args: { product: string | { uuid: string } } | [prod
 
 /**
 * @see \App\Http\Controllers\WarehouseController::warehouseProduct
-* @see app/Http/Controllers/WarehouseController.php:100
+* @see app/Http/Controllers/WarehouseController.php:103
 * @route '/warehouse/product/{product}'
 */
 warehouseProductForm.head = (args: { product: string | { uuid: string } } | [product: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -106,7 +106,7 @@ warehouseProduct.form = warehouseProductForm
 
 /**
 * @see \App\Http\Controllers\WarehouseController::index
-* @see app/Http/Controllers/WarehouseController.php:38
+* @see app/Http/Controllers/WarehouseController.php:41
 * @route '/setting/warehouse'
 */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -121,7 +121,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\WarehouseController::index
-* @see app/Http/Controllers/WarehouseController.php:38
+* @see app/Http/Controllers/WarehouseController.php:41
 * @route '/setting/warehouse'
 */
 index.url = (options?: RouteQueryOptions) => {
@@ -130,7 +130,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\WarehouseController::index
-* @see app/Http/Controllers/WarehouseController.php:38
+* @see app/Http/Controllers/WarehouseController.php:41
 * @route '/setting/warehouse'
 */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -140,7 +140,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\WarehouseController::index
-* @see app/Http/Controllers/WarehouseController.php:38
+* @see app/Http/Controllers/WarehouseController.php:41
 * @route '/setting/warehouse'
 */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -150,7 +150,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\WarehouseController::index
-* @see app/Http/Controllers/WarehouseController.php:38
+* @see app/Http/Controllers/WarehouseController.php:41
 * @route '/setting/warehouse'
 */
 const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -160,7 +160,7 @@ const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\WarehouseController::index
-* @see app/Http/Controllers/WarehouseController.php:38
+* @see app/Http/Controllers/WarehouseController.php:41
 * @route '/setting/warehouse'
 */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -170,7 +170,7 @@ indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\WarehouseController::index
-* @see app/Http/Controllers/WarehouseController.php:38
+* @see app/Http/Controllers/WarehouseController.php:41
 * @route '/setting/warehouse'
 */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -187,7 +187,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\WarehouseController::store
-* @see app/Http/Controllers/WarehouseController.php:52
+* @see app/Http/Controllers/WarehouseController.php:55
 * @route '/setting/warehouse'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -202,7 +202,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\WarehouseController::store
-* @see app/Http/Controllers/WarehouseController.php:52
+* @see app/Http/Controllers/WarehouseController.php:55
 * @route '/setting/warehouse'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -211,7 +211,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\WarehouseController::store
-* @see app/Http/Controllers/WarehouseController.php:52
+* @see app/Http/Controllers/WarehouseController.php:55
 * @route '/setting/warehouse'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -221,7 +221,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\WarehouseController::store
-* @see app/Http/Controllers/WarehouseController.php:52
+* @see app/Http/Controllers/WarehouseController.php:55
 * @route '/setting/warehouse'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -231,7 +231,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\WarehouseController::store
-* @see app/Http/Controllers/WarehouseController.php:52
+* @see app/Http/Controllers/WarehouseController.php:55
 * @route '/setting/warehouse'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -243,7 +243,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\WarehouseController::show
-* @see app/Http/Controllers/WarehouseController.php:70
+* @see app/Http/Controllers/WarehouseController.php:73
 * @route '/setting/warehouse/{warehouse}'
 */
 export const show = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -258,7 +258,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\WarehouseController::show
-* @see app/Http/Controllers/WarehouseController.php:70
+* @see app/Http/Controllers/WarehouseController.php:73
 * @route '/setting/warehouse/{warehouse}'
 */
 show.url = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -291,7 +291,7 @@ show.url = (args: { warehouse: string | { uuid: string } } | [warehouse: string 
 
 /**
 * @see \App\Http\Controllers\WarehouseController::show
-* @see app/Http/Controllers/WarehouseController.php:70
+* @see app/Http/Controllers/WarehouseController.php:73
 * @route '/setting/warehouse/{warehouse}'
 */
 show.get = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -301,7 +301,7 @@ show.get = (args: { warehouse: string | { uuid: string } } | [warehouse: string 
 
 /**
 * @see \App\Http\Controllers\WarehouseController::show
-* @see app/Http/Controllers/WarehouseController.php:70
+* @see app/Http/Controllers/WarehouseController.php:73
 * @route '/setting/warehouse/{warehouse}'
 */
 show.head = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -311,7 +311,7 @@ show.head = (args: { warehouse: string | { uuid: string } } | [warehouse: string
 
 /**
 * @see \App\Http\Controllers\WarehouseController::show
-* @see app/Http/Controllers/WarehouseController.php:70
+* @see app/Http/Controllers/WarehouseController.php:73
 * @route '/setting/warehouse/{warehouse}'
 */
 const showForm = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -321,7 +321,7 @@ const showForm = (args: { warehouse: string | { uuid: string } } | [warehouse: s
 
 /**
 * @see \App\Http\Controllers\WarehouseController::show
-* @see app/Http/Controllers/WarehouseController.php:70
+* @see app/Http/Controllers/WarehouseController.php:73
 * @route '/setting/warehouse/{warehouse}'
 */
 showForm.get = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -331,7 +331,7 @@ showForm.get = (args: { warehouse: string | { uuid: string } } | [warehouse: str
 
 /**
 * @see \App\Http\Controllers\WarehouseController::show
-* @see app/Http/Controllers/WarehouseController.php:70
+* @see app/Http/Controllers/WarehouseController.php:73
 * @route '/setting/warehouse/{warehouse}'
 */
 showForm.head = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -348,7 +348,7 @@ show.form = showForm
 
 /**
 * @see \App\Http\Controllers\WarehouseController::update
-* @see app/Http/Controllers/WarehouseController.php:82
+* @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
 export const update = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -363,7 +363,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\WarehouseController::update
-* @see app/Http/Controllers/WarehouseController.php:82
+* @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
 update.url = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -390,7 +390,7 @@ update.url = (args: { warehouse: string | number } | [warehouse: string | number
 
 /**
 * @see \App\Http\Controllers\WarehouseController::update
-* @see app/Http/Controllers/WarehouseController.php:82
+* @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
 update.put = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -400,7 +400,7 @@ update.put = (args: { warehouse: string | number } | [warehouse: string | number
 
 /**
 * @see \App\Http\Controllers\WarehouseController::update
-* @see app/Http/Controllers/WarehouseController.php:82
+* @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
 update.patch = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -410,7 +410,7 @@ update.patch = (args: { warehouse: string | number } | [warehouse: string | numb
 
 /**
 * @see \App\Http\Controllers\WarehouseController::update
-* @see app/Http/Controllers/WarehouseController.php:82
+* @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
 const updateForm = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -425,7 +425,7 @@ const updateForm = (args: { warehouse: string | number } | [warehouse: string | 
 
 /**
 * @see \App\Http\Controllers\WarehouseController::update
-* @see app/Http/Controllers/WarehouseController.php:82
+* @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
 updateForm.put = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -440,7 +440,7 @@ updateForm.put = (args: { warehouse: string | number } | [warehouse: string | nu
 
 /**
 * @see \App\Http\Controllers\WarehouseController::update
-* @see app/Http/Controllers/WarehouseController.php:82
+* @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
 updateForm.patch = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -457,7 +457,7 @@ update.form = updateForm
 
 /**
 * @see \App\Http\Controllers\WarehouseController::destroy
-* @see app/Http/Controllers/WarehouseController.php:112
+* @see app/Http/Controllers/WarehouseController.php:115
 * @route '/setting/warehouse/{warehouse}'
 */
 export const destroy = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -472,7 +472,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\WarehouseController::destroy
-* @see app/Http/Controllers/WarehouseController.php:112
+* @see app/Http/Controllers/WarehouseController.php:115
 * @route '/setting/warehouse/{warehouse}'
 */
 destroy.url = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -499,7 +499,7 @@ destroy.url = (args: { warehouse: string | number } | [warehouse: string | numbe
 
 /**
 * @see \App\Http\Controllers\WarehouseController::destroy
-* @see app/Http/Controllers/WarehouseController.php:112
+* @see app/Http/Controllers/WarehouseController.php:115
 * @route '/setting/warehouse/{warehouse}'
 */
 destroy.delete = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -509,7 +509,7 @@ destroy.delete = (args: { warehouse: string | number } | [warehouse: string | nu
 
 /**
 * @see \App\Http\Controllers\WarehouseController::destroy
-* @see app/Http/Controllers/WarehouseController.php:112
+* @see app/Http/Controllers/WarehouseController.php:115
 * @route '/setting/warehouse/{warehouse}'
 */
 const destroyForm = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -524,7 +524,7 @@ const destroyForm = (args: { warehouse: string | number } | [warehouse: string |
 
 /**
 * @see \App\Http\Controllers\WarehouseController::destroy
-* @see app/Http/Controllers/WarehouseController.php:112
+* @see app/Http/Controllers/WarehouseController.php:115
 * @route '/setting/warehouse/{warehouse}'
 */
 destroyForm.delete = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
