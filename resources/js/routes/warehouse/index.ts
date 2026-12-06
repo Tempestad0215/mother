@@ -351,7 +351,7 @@ show.form = showForm
 * @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
-export const update = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -366,9 +366,13 @@ update.definition = {
 * @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
-update.url = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions) => {
+update.url = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { warehouse: args }
+    }
+
+    if (typeof args === 'object' && !Array.isArray(args) && 'uuid' in args) {
+        args = { warehouse: args.uuid }
     }
 
     if (Array.isArray(args)) {
@@ -380,7 +384,9 @@ update.url = (args: { warehouse: string | number } | [warehouse: string | number
     args = applyUrlDefaults(args)
 
     const parsedArgs = {
-        warehouse: args.warehouse,
+        warehouse: typeof args.warehouse === 'object'
+        ? args.warehouse.uuid
+        : args.warehouse,
     }
 
     return update.definition.url
@@ -393,7 +399,7 @@ update.url = (args: { warehouse: string | number } | [warehouse: string | number
 * @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
-update.put = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -403,7 +409,7 @@ update.put = (args: { warehouse: string | number } | [warehouse: string | number
 * @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
-update.patch = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+update.patch = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
 })
@@ -413,7 +419,7 @@ update.patch = (args: { warehouse: string | number } | [warehouse: string | numb
 * @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
-const updateForm = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const updateForm = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
@@ -428,7 +434,7 @@ const updateForm = (args: { warehouse: string | number } | [warehouse: string | 
 * @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
-updateForm.put = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+updateForm.put = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
@@ -443,7 +449,7 @@ updateForm.put = (args: { warehouse: string | number } | [warehouse: string | nu
 * @see app/Http/Controllers/WarehouseController.php:85
 * @route '/setting/warehouse/{warehouse}'
 */
-updateForm.patch = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+updateForm.patch = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PATCH',
@@ -460,7 +466,7 @@ update.form = updateForm
 * @see app/Http/Controllers/WarehouseController.php:115
 * @route '/setting/warehouse/{warehouse}'
 */
-export const destroy = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -475,9 +481,13 @@ destroy.definition = {
 * @see app/Http/Controllers/WarehouseController.php:115
 * @route '/setting/warehouse/{warehouse}'
 */
-destroy.url = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions) => {
+destroy.url = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { warehouse: args }
+    }
+
+    if (typeof args === 'object' && !Array.isArray(args) && 'uuid' in args) {
+        args = { warehouse: args.uuid }
     }
 
     if (Array.isArray(args)) {
@@ -489,7 +499,9 @@ destroy.url = (args: { warehouse: string | number } | [warehouse: string | numbe
     args = applyUrlDefaults(args)
 
     const parsedArgs = {
-        warehouse: args.warehouse,
+        warehouse: typeof args.warehouse === 'object'
+        ? args.warehouse.uuid
+        : args.warehouse,
     }
 
     return destroy.definition.url
@@ -502,7 +514,7 @@ destroy.url = (args: { warehouse: string | number } | [warehouse: string | numbe
 * @see app/Http/Controllers/WarehouseController.php:115
 * @route '/setting/warehouse/{warehouse}'
 */
-destroy.delete = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -512,7 +524,7 @@ destroy.delete = (args: { warehouse: string | number } | [warehouse: string | nu
 * @see app/Http/Controllers/WarehouseController.php:115
 * @route '/setting/warehouse/{warehouse}'
 */
-const destroyForm = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const destroyForm = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: destroy.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'DELETE',
@@ -527,7 +539,7 @@ const destroyForm = (args: { warehouse: string | number } | [warehouse: string |
 * @see app/Http/Controllers/WarehouseController.php:115
 * @route '/setting/warehouse/{warehouse}'
 */
-destroyForm.delete = (args: { warehouse: string | number } | [warehouse: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+destroyForm.delete = (args: { warehouse: string | { uuid: string } } | [warehouse: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: destroy.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'DELETE',

@@ -7,8 +7,9 @@ import { Button } from '@components/ui/button';
 import { Link } from '@inertiajs/vue3';
 import { Separator } from '@components/ui/separator';
 import TaxController from '@/actions/App/Http/Controllers/TaxController';
-import { HandCoins, UserSearch, Warehouse } from '@lucide/vue';
+import { GitBranch, HandCoins, UserSearch, Warehouse } from '@lucide/vue';
 import WarehouseController from '@/actions/App/Http/Controllers/WarehouseController';
+import BrandController from '@/actions/App/Http/Controllers/BrandController';
 
 const sidebarNavItems: NavItem[] = [
     {
@@ -26,6 +27,7 @@ const sidebarNavItems: NavItem[] = [
         title: 'Almacen',
         icon: Warehouse,
     },
+    { href: BrandController.index(), title: 'Ramas', icon: GitBranch },
     // {
     //     title: 'Security',
     //     href: showSecurity(),

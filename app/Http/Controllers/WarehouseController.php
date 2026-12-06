@@ -82,7 +82,7 @@ class WarehouseController extends Controller implements HasMiddleware
     /**
      * Actualizar los datos
      */
-    public function update(WarehouseRequest $request, Warehouse $wh)
+    public function update(WarehouseRequest $request, Warehouse $warehouse)
     {
         //Validar los datos
         $request->validate([
@@ -92,7 +92,7 @@ class WarehouseController extends Controller implements HasMiddleware
         ]);
 
         // Actualizar los datos
-        $wh->update($request->toArray());
+        $warehouse->update($request->toArray());
 
         //Devolver la vista
         return flashToast(ToastMessageEnum::UPDATED);
@@ -109,14 +109,14 @@ class WarehouseController extends Controller implements HasMiddleware
 
 
     /**
-     * @param Warehouse $wh
+     * @param Warehouse $warehouse
      * @return RedirectResponse
      */
-    public function destroy(Warehouse $wh)
+    public function destroy(Warehouse $warehouse)
     {
 
         // Eliminar
-        $wh->delete();
+        $warehouse->delete();
 
         // DEvolver hacia atras
         return flashToast(ToastMessageEnum::DELETED);

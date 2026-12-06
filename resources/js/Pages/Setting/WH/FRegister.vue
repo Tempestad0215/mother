@@ -16,6 +16,12 @@ const formActions = computed(() => {
         return WarehouseController.update(warehouseForEdit.value.uuid);
     return WarehouseController.store();
 });
+
+const handleSuccess = () => {
+    if (warehouseForEdit.value) {
+        resetWarehouse();
+    }
+};
 </script>
 
 <script setup lang="ts"></script>
@@ -30,6 +36,7 @@ const formActions = computed(() => {
             <Form
                 :key="warehouseForEdit?.uuid"
                 resetOnSuccess
+                @success="handleSuccess()"
                 #default="{ errors }"
                 :action="formActions"
                 class="space-y-3"
